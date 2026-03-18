@@ -3,19 +3,30 @@ const seed_blakout_panel	= document.getElementById('id_blackoutdiv');
 const seed_show_panel 		= document.getElementById('id_seedphrasepanel');
 
 function walletInit(){
-	
-	var qrcode = new QRCode("wallet_receiveqr", {
-		    text: USER_ACCOUNT.ADDRESS,
-		    width: 200,
-		    height: 200,
-		    colorDark : "#000000",
-		    colorLight : "#ffffff",
-		    correctLevel : QRCode.CorrectLevel.H
-		});	
-		
-	document.getElementById('id_wallet_address').innerHTML		=USER_ACCOUNT.ADDRESS;
-	document.getElementById('id_seedphrasedetails').innerHTML	=USER_ACCOUNT.SEED;
-}
+ 	
+ 	var qrcode = new QRCode("wallet_receiveqr", {
+ 		    text: USER_ACCOUNT.ADDRESS,
+ 		    width: 200,
+ 		    height: 200,
+ 		    colorDark : "#000000",
+ 		    colorLight : "#ffffff",
+ 		    correctLevel : QRCode.CorrectLevel.H
+ 		});	
+ 		
+ 	var fullAddress = USER_ACCOUNT.ADDRESS;
+ 	var shortAddress = fullAddress.substring(0, 5) + "..." + fullAddress.substring(fullAddress.length - 5);
+ 	document.getElementById('id_wallet_address').innerHTML = shortAddress;
+ 	document.getElementById('id_seedphrasedetails').innerHTML	= USER_ACCOUNT.SEED;
+ }
+ 
+ function copyWalletAddress(){
+ 	var fullAddress = USER_ACCOUNT.ADDRESS;
+ 	navigator.clipboard.writeText(fullAddress).then(function() {
+ 		alert("Address copied to clipboard!");
+ 	}).catch(function(err) {
+ 		console.error("Failed to copy: ", err);
+ 	});
+ }
 
 function showSeedPhrase(){
 	
